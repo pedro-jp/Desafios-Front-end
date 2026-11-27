@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Lock, X } from 'lucide-react';
 import {
   PROJECTS,
   TECH_ICONS,
-  type ProjectCategory,
   type ProjectItem,
+  type ProjectStatusKind,
 } from '../data/portfolioData';
 
-const FILTERS: { id: ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'Todos' },
-  { id: 'fullstack', label: 'Full-Stack' },
-  { id: 'mobile', label: 'Mobile' },
-  { id: 'web', label: 'Web & IA' },
+type StatusFilter = 'all' | ProjectStatusKind;
+
+const FILTERS: { id: StatusFilter; label: string }[] = [
+  { id: 'all', label: 'Todos (7)' },
+  { id: 'in_dev', label: 'Em dev (1)' },
+  { id: 'prod_private', label: 'Produção (1)' },
+  { id: 'live_study', label: 'No ar · Estudos (3)' },
+  { id: 'offline_built', label: 'Fora do ar (2)' },
 ];
 
 function TechBadge({ label }: { label: string }) {
@@ -25,6 +28,25 @@ function TechBadge({ label }: { label: string }) {
           alt=""
           data-icon-invert={icon.invertOnDark ? 'true' : undefined}
         />
+      )}
+      <span>{label}</span>
+    </span>
+  );
+}
+
+function StatusBadge({
+  kind,
+  label,
+}: {
+  kind: ProjectStatusKind;
+  label: string;
+}) {
+  return (
+    <span className={`status-pill status-pill--${kind}`}>
+      {kind === 'prod_private' ? (
+        <Lock size={10} />
+      ) : (
+        <span className="status-pill__dot" aria-hidden="true" />
       )}
       <span>{label}</span>
     </span>
@@ -77,11 +99,11 @@ function ProjectVisualSlot({
 }
 
 export function ProjectsGrid() {
-  const [filter, setFilter] = useState<ProjectCategory>('all');
+  const [filter, setFilter] = useState<StatusFilter>('all');
   const [selected, setSelected] = useState<ProjectItem | null>(null);
 
   const visible = useMemo(
-    () => (filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
+    () => (filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.statusKind === filter)),
     [filter]
   );
 
@@ -101,12 +123,12 @@ export function ProjectsGrid() {
           <div>
             <h2 className="block-title">Projetos</h2>
             <p className="block-desc">
-              Sistemas construídos e publicados no GitHub. Clique em qualquer projeto para ver os detalhes.
+              Separação transparente entre projeto em desenvolvimento, produção privada, estudos no ar e sistemas desenvolvidos fora do ar.
             </p>
           </div>
 
           <LayoutGroup id="projects-filter">
-            <div className="segmented" role="tablist" aria-label="Filtrar projetos">
+            <div className="segmented" role="tablist" aria-label="Filtrar projetos por situação">
               {FILTERS.map((f) => {
                 const active = filter === f.id;
                 return (
@@ -170,6 +192,9 @@ export function ProjectsGrid() {
                             <ArrowUpRight size={15} color="var(--ink-faint)" />
                           </span>
                         </div>
+                        <div style={{ marginTop: '8px' }}>
+                          <StatusBadge kind={project.statusKind} label={project.statusLabel} />
+                        </div>
                         <p className="project-tile__summary">{project.summary}</p>
                         <div className="tag-row" style={{ marginTop: '14px' }}>
                           {project.stack.map((tech) => (
@@ -201,6 +226,10 @@ export function ProjectsGrid() {
                             <span className="project-tile__year">{project.period}</span>
                             <ArrowUpRight size={15} color="var(--ink-faint)" />
                           </span>
+                        </div>
+
+                        <div style={{ marginTop: '8px' }}>
+                          <StatusBadge kind={project.statusKind} label={project.statusLabel} />
                         </div>
 
                         {project.previewImage ? (
@@ -249,7 +278,10 @@ export function ProjectsGrid() {
                 >
                   <div className="project-tile__top">
                     <div>
-                      <span className="project-tile__year">{selected.period}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                        <StatusBadge kind={selected.statusKind} label={selected.statusLabel} />
+                        <span className="project-tile__year">{selected.period}</span>
+                      </div>
                       <h3
                         id="modal-project-title"
                         style={{ fontSize: '1.4rem', fontWeight: 700, letterSpacing: '-0.025em' }}
@@ -292,30 +324,53 @@ export function ProjectsGrid() {
                       display: 'flex',
                       flexWrap: 'wrap',
                       gap: '10px',
-                      justifyContent: 'flex-end',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
                     }}
                   >
-                    {selected.liveUrl && (
-                      <a
-                        href={selected.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-outline pressable"
+                    {!selected.repoUrl ? (
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '12px',
+                          color: 'var(--ink-faint)',
+                        }}
                       >
-                        <span>Ver site no ar</span>
-                        <ExternalLink size={15} />
-                      </a>
+                        <Lock size={13} />
+                        <span>Código em repositório privado</span>
+                      </span>
+                    ) : (
+                      <span />
                     )}
 
-                    <a
-                      href={selected.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-solid pressable"
-                    >
-                      <Github size={15} />
-                      <span>Ver código no GitHub</span>
-                    </a>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                      {selected.liveUrl && (
+                        <a
+                          href={selected.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-outline pressable"
+                        >
+                          <span>Abrir versão de estudo</span>
+                          <ExternalLink size={15} />
+                        </a>
+                      )}
+
+                      {selected.repoUrl && (
+                        <a
+                          href={selected.repoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-solid pressable"
+                        >
+                          <Github size={15} />
+                          <span>Código no GitHub</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               </motion.div>

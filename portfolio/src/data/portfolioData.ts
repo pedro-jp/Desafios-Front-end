@@ -1,5 +1,11 @@
 export type ProjectCategory = 'all' | 'fullstack' | 'mobile' | 'web';
 
+export type ProjectStatusKind =
+  | 'in_dev'
+  | 'prod_private'
+  | 'live_study'
+  | 'offline_built';
+
 export interface TechIconMeta {
   src: string;
   invertOnDark?: boolean;
@@ -9,6 +15,8 @@ export interface ProjectItem {
   id: string;
   name: string;
   category: Exclude<ProjectCategory, 'all'>;
+  statusKind: ProjectStatusKind;
+  statusLabel: string;
   period: string;
   summary: string;
   details: string;
@@ -16,7 +24,7 @@ export interface ProjectItem {
   stack: string[];
   previewImage?: string;
   secondaryImage?: string;
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl?: string;
   featured?: boolean;
 }
@@ -88,7 +96,7 @@ export const PERSON = {
 export const DECK_CARDS: DeckSlide[] = [
   {
     id: 'forma-card',
-    tag: 'Projeto atual',
+    tag: 'Em desenvolvimento',
     title: 'Forma · Nutrição, treino e 3D',
     text: 'App nativo iOS/watchOS + Android e backend Java 21 / Spring Boot com modelos biomecânicos 3D.',
     image: '/projects/forma-supino-3d.jpg',
@@ -135,12 +143,14 @@ export const PROJECTS: ProjectItem[] = [
     id: 'forma',
     name: 'Forma',
     category: 'mobile',
+    statusKind: 'in_dev',
+    statusLabel: 'Em desenvolvimento',
     period: '2026',
     featured: true,
     summary:
       'Ecossistema multiplataforma de nutrição, hidratação e treinos em 3D para iOS, watchOS, Android e Spring Boot.',
     details:
-      'Projeto completo composto por apps nativos SwiftUI / watchOS / Widgets, versão Android em Kotlin, console administrativo em React/Vite, pipeline 3D em Python e API Spring Boot em Java 21 com PostgreSQL/Supabase, criptografia AES-256-GCM e conformidade LGPD.',
+      'Único projeto atualmente em desenvolvimento ativo. Composto por apps nativos SwiftUI / watchOS / Widgets, versão Android em Kotlin, console administrativo em React/Vite, pipeline 3D em Python e API Spring Boot em Java 21 com PostgreSQL/Supabase, criptografia AES-256-GCM e conformidade LGPD.',
     highlights: [
       'Apps nativos em Swift/SwiftUI (iOS + Apple Watch + Dynamic Island) e Kotlin (Android)',
       'API Spring Boot (Java 21) com JWT HMAC-SHA256 revogável e criptografia AES-256-GCM em repouso',
@@ -149,39 +159,40 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Swift', 'Kotlin', 'Java 21', 'Spring Boot', 'PostgreSQL', 'Python', 'React', 'Docker'],
     previewImage: '/projects/forma-inclinado-3d.jpg',
     secondaryImage: '/projects/forma-supino-3d.jpg',
-    repoUrl: 'https://github.com/pedro-jp',
   },
   {
-    id: 'helo-realtor',
-    name: 'Helo Realtor',
-    category: 'fullstack',
-    period: '2025',
+    id: 'relatorios-tecnicos',
+    name: 'Relatórios Técnicos',
+    category: 'web',
+    statusKind: 'prod_private',
+    statusLabel: 'No ar · Produção (privado)',
+    period: '2025–2026',
     summary:
-      'Plataforma imobiliária completa com múltiplos portais Next.js, API Node/Express + Prisma, Docker e app mobile.',
+      'Sistema em produção com acesso privado para controle operacional de falhas e geração de relatórios técnicos.',
     details:
-      'Repositório público multi-serviço unindo backend em TypeScript (Express, Prisma, JWT, SendGrid, Stripe e documentação Swagger), três frentes web em Next.js com SSR e aplicativo mobile em React Native / Expo.',
+      'Aplicação já concluída e rodando no ar em produção de uso privado. Monorepo full-stack em Next.js, TypeScript e Node.js voltado para importar relatórios anteriores, comparar falhas de forma determinística e estruturar entregas técnicas.',
     highlights: [
-      'Arquitetura dividida em backend/, front-app/, portais Next.js e cliente mobile Expo',
-      'Infraestrutura containerizada com Docker Compose e proxy reverso Nginx',
-      'API documentada em Swagger com Prisma ORM e integração Stripe + SendGrid',
+      'No ar em produção para operação real, com acesso restrito e código privado',
+      'Monorepo estruturado em TypeScript com comparação determinística de histórico',
+      'Geração assistida de resumos mantendo validação humana nos dados técnicos',
     ],
-    stack: ['Next.js', 'TypeScript', 'Node.js', 'Express', 'Prisma ORM', 'React Native', 'Docker', 'Stripe'],
-    repoUrl: 'https://github.com/pedro-jp/helo-realtor',
-    liveUrl: 'https://imoveis.intg.com.br',
+    stack: ['Next.js', 'TypeScript', 'Node.js'],
   },
   {
     id: 'no-panic',
     name: 'No Panic',
     category: 'web',
+    statusKind: 'live_study',
+    statusLabel: 'Desenvolvido · No ar (estudos)',
     period: '2025',
     summary:
-      'Plataforma voltada à terapia online com Next.js 15, Three.js, backend Python FastAPI e chamadas WebRTC em tempo real.',
+      'Plataforma de estudos voltada à terapia online com Next.js 15, Three.js, backend Python FastAPI e WebRTC.',
     details:
-      'Desenvolvida no contexto acadêmico da UniFECAF unindo frontend em Next.js + Three.js (`@react-three/fiber`), API em Python FastAPI, banco PostgreSQL e servidor separado de sinalização Socket.IO para sessões de áudio/vídeo WebRTC.',
+      'Projeto desenvolvido para estudos no contexto da UniFECAF e publicado no ar para testes e demonstração técnica. Une frontend em Next.js + Three.js, API Python FastAPI, PostgreSQL e servidor separado Socket.IO para sessões de áudio/vídeo WebRTC.',
     highlights: [
-      'Renderização 3D interativa no navegador com Three.js e Framer Motion',
-      'Backend em Python (FastAPI) + schema relacional PostgreSQL e servidor de sinalização P2P',
-      'Negociação de salas e mídia em tempo real via WebRTC e Socket.IO',
+      'Projeto de estudos publicado no ar em Vercel com código aberto no GitHub',
+      'Backend em Python (FastAPI) + schema relacional PostgreSQL e sinalização P2P',
+      'Comunicação de salas e mídia em tempo real via WebRTC e Socket.IO',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Python', 'FastAPI', 'PostgreSQL', 'Socket.IO', 'WebRTC'],
     previewImage: '/projects/nopanic-live.jpg',
@@ -192,51 +203,37 @@ export const PROJECTS: ProjectItem[] = [
     id: 'reserveii',
     name: 'Reserveii',
     category: 'fullstack',
+    statusKind: 'live_study',
+    statusLabel: 'Desenvolvido · No ar (estudos)',
     period: '2025',
     summary:
-      'SaaS de agendamentos com páginas públicas, Next.js 15, Express, Prisma ORM, pagamentos Stripe e mensageria.',
+      'Aplicação de estudos em Next.js 15, Express, Prisma ORM e PostgreSQL para agendamentos e reservas online.',
     details:
-      'Aplicação de reservas com frontend em Next.js 15 e backend TypeScript/Express utilizando Prisma + PostgreSQL, documentação Swagger, pagamentos via Stripe, geração de QR Codes e notificações automáticas por Twilio e SendGrid.',
+      'Projeto concluído para fins de estudo de arquitetura SaaS e mantido no ar na Vercel. Inclui frontend Next.js 15 e backend TypeScript/Express com Prisma + PostgreSQL, Swagger, QR Codes e rotinas de notificação.',
     highlights: [
-      'Controle transacional de disponibilidade em PostgreSQL via Prisma ORM',
-      'Lembretes automáticos via cron jobs combinados a Twilio e SendGrid',
-      'Containerização com Docker Compose e Nginx pronta para deploy',
+      'Projeto de estudos full-stack no ar com foco em reservas e páginas dinâmicas',
+      'Persistência relacional em PostgreSQL via Prisma ORM e Express + Swagger',
+      'Ambiente containerizado com Docker Compose e Nginx',
     ],
     stack: ['Next.js', 'TypeScript', 'Node.js', 'Express', 'Prisma ORM', 'PostgreSQL', 'Stripe', 'Docker'],
     previewImage: '/projects/reserveii-live.jpg',
-    repoUrl: 'https://github.com/pedro-jp',
     liveUrl: 'https://agenda-navy-tau.vercel.app',
-  },
-  {
-    id: 'sistema-eventos-ingressos',
-    name: 'Sistema de Eventos e Ingressos',
-    category: 'fullstack',
-    period: '2026',
-    summary:
-      'Plataforma de gestão de eventos, lotes e emissão de ingressos com backend Java 21 + Spring Boot e frontend Next.js.',
-    details:
-      'Sistema composto por API em Java 21 / Spring Boot 3.5 / Spring Data JPA empacotada em Docker e interface Next.js + TypeScript estruturada com Radix UI e editor rico TipTap para publicação e gestão de participantes.',
-    highlights: [
-      'Backend Spring Boot 3.5 (Java 21) com persistência JPA e Docker Compose',
-      'Frontend em Next.js + TypeScript com Radix UI e edição rica em TipTap',
-      'Gestão completa de inscrições, tratamento seguro de CPF e envio transacional',
-    ],
-    stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Next.js', 'TypeScript', 'Docker'],
-    repoUrl: 'https://github.com/pedro-jp',
   },
   {
     id: 'corrige-ia',
     name: 'Corrige-IA',
     category: 'web',
+    statusKind: 'live_study',
+    statusLabel: 'Desenvolvido · No ar (estudos)',
     period: '2025',
     summary:
-      'Digitalização e correção automatizada de redações nos critérios do ENEM com React, Express e Google Gemini AI.',
+      'Projeto de estudos para digitalização e avaliação de redações estilo ENEM com React, Express e Gemini AI.',
     details:
-      'Repositórios públicos de frontend (React 18 + TypeScript + Vite) e backend (Node.js + Express + `@google/generative-ai`) integrados para analisar redações nas cinco competências oficiais com feedback detalhado.',
+      'Aplicação desenvolvida para estudo de integração com IA e publicada no ar para demonstração. Une frontend React 18 + Vite e API Express com `@google/generative-ai` para análise por competências.',
     highlights: [
-      'Integração direta no servidor com a API oficial do Google Gemini (`@google/generative-ai`)',
-      'Frontend leve construído em React, TypeScript e Vite com foco na leitura do editor',
-      'Separação limpa entre interface de envio e API REST dedicada de correção',
+      'Publicado no ar para estudos com frontend e backend abertos no GitHub',
+      'Integração REST em TypeScript/Express com a API oficial do Google Gemini',
+      'Frontend leve construído em React e Vite para leitura e envio do texto',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'Gemini AI'],
     previewImage: '/projects/corrige-live.jpg',
@@ -244,21 +241,41 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://corrige-ai-seven.vercel.app',
   },
   {
-    id: 'relatorios-tecnicos',
-    name: 'Relatórios Técnicos',
-    category: 'web',
-    period: '2025–2026',
+    id: 'helo-realtor',
+    name: 'Helo Realtor',
+    category: 'fullstack',
+    statusKind: 'offline_built',
+    statusLabel: 'Desenvolvido · Fora do ar',
+    period: '2025',
     summary:
-      'Monorepo full-stack em Next.js e Node.js para organizar histórico operacional e consolidar relatórios técnicos.',
+      'Plataforma imobiliária multi-serviço já desenvolvida (Next.js, Node/Express, Prisma e Expo) — atualmente fora do ar.',
     details:
-      'Workspace estruturado para importar relatórios anteriores, comparar ocorrências resolvidas ou pendentes de forma determinística e apoiar a geração de resumos técnicos padronizados.',
+      'Sistema completo já desenvolvido e com código-fonte público no GitHub, mas cujo ambiente online se encontra atualmente fora do ar. Reúne API TypeScript (Express + Prisma + Swagger + Docker), frentes Next.js e app mobile em React Native / Expo.',
     highlights: [
-      'Monorepo com workspaces integrados de frontend Next.js e backend Node.js/TypeScript',
-      'Classificação determinística de ocorrências antes da síntese textual assistida',
-      'Padronização de entrega para documentação e histórico técnico mensal',
+      'Código concluído e público no GitHub (deploy externo atualmente inativo)',
+      'Arquitetura multi-serviço com backend/, portais Next.js e app mobile Expo',
+      'Containerização com Docker Compose e proxy reverso Nginx',
     ],
-    stack: ['Next.js', 'TypeScript', 'Node.js'],
-    repoUrl: 'https://github.com/pedro-jp',
+    stack: ['Next.js', 'TypeScript', 'Node.js', 'Express', 'Prisma ORM', 'React Native', 'Docker', 'Stripe'],
+    repoUrl: 'https://github.com/pedro-jp/helo-realtor',
+  },
+  {
+    id: 'sistema-eventos-ingressos',
+    name: 'Sistema de Eventos e Ingressos',
+    category: 'fullstack',
+    statusKind: 'offline_built',
+    statusLabel: 'Desenvolvido · Fora do ar',
+    period: '2026',
+    summary:
+      'Sistema já desenvolvido em Java 21 + Spring Boot e Next.js para lotes e ingressos — atualmente fora do ar.',
+    details:
+      'Projeto já desenvolvido com backend em Java 21 / Spring Boot 3.5 / JPA / Docker e interface Next.js + TypeScript (Radix UI + TipTap), atualmente mantido em repositório privado e sem implantação pública no ar.',
+    highlights: [
+      'Projeto já construído e estruturado, sem deploy público ativo no momento',
+      'Backend Spring Boot 3.5 (Java 21) com PostgreSQL e Docker Compose',
+      'Frontend em Next.js + TypeScript com Radix UI e editor TipTap',
+    ],
+    stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Next.js', 'TypeScript', 'Docker'],
   },
 ];
 
