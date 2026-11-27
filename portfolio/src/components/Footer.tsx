@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PERSON } from '../data/portfolioData';
 
 interface FooterProps {
@@ -24,11 +24,9 @@ export function Footer({ copied, onCopyEmail, onTop }: FooterProps) {
               type="button"
               className="btn-solid pressable"
               onClick={onCopyEmail}
-              title="Clique para copiar e-mail"
             >
-              <Mail size={15} />
+              {copied ? <Check size={15} /> : <Copy size={15} />}
               <span>{PERSON.email}</span>
-              {copied ? <Check size={14} /> : <Copy size={14} style={{ opacity: 0.6 }} />}
             </button>
 
             <a
@@ -37,9 +35,8 @@ export function Footer({ copied, onCopyEmail, onTop }: FooterProps) {
               rel="noreferrer"
               className="btn-outline pressable"
             >
-              <Linkedin size={15} />
               <span>LinkedIn</span>
-              <ArrowUpRight size={14} />
+              <ArrowUpRight size={15} />
             </a>
 
             <a
@@ -48,9 +45,8 @@ export function Footer({ copied, onCopyEmail, onTop }: FooterProps) {
               rel="noreferrer"
               className="btn-outline pressable"
             >
-              <Github size={15} />
               <span>GitHub</span>
-              <ArrowUpRight size={14} />
+              <ArrowUpRight size={15} />
             </a>
 
             <button

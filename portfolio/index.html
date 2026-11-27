@@ -3,22 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Ícones do navegador e dispositivos -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- SEO Principal -->
     <title>João Pedro — Desenvolvedor Full-Stack &amp; Mobile</title>
     <meta
       name="description"
-      content="Portfólio de João Pedro Carvalho — Desenvolvedor Full-Stack & Mobile trabalhando com Java, Spring Boot, TypeScript, React, Next.js e Swift."
+      content="Engenharia de software de ponta a ponta: APIs robustas em Java/Spring Boot e Node.js, interfaces modernas em React/Next.js e apps nativos iOS em SwiftUI."
     />
+    <meta
+      name="keywords"
+      content="João Pedro Carvalho, Desenvolvedor Full-Stack, Desenvolvedor Mobile, Java, Spring Boot, TypeScript, React, Next.js, Node.js, Swift, SwiftUI, PostgreSQL, Portfólio"
+    />
+    <meta name="author" content="João Pedro Carvalho" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="João Pedro · Portfólio" />
+    <meta property="og:title" content="João Pedro — Desenvolvedor Full-Stack &amp; Mobile" />
+    <meta
+      property="og:description"
+      content="Construindo sistemas em produção, aplicações web em React/Next.js, backends em Java &amp; Node.js e apps nativos em SwiftUI."
+    />
+    <meta property="og:image" content="/apple-touch-icon.png" />
+    <meta property="og:image:alt" content="Monograma JP. — João Pedro Carvalho" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="João Pedro — Desenvolvedor Full-Stack &amp; Mobile" />
+    <meta
+      name="twitter:description"
+      content="Portfólio de João Pedro Carvalho — Java, Spring Boot, TypeScript, React, Next.js e SwiftUI."
+    />
+    <meta name="twitter:image" content="/apple-touch-icon.png" />
+    <meta name="twitter:image:alt" content="Monograma JP. — João Pedro Carvalho" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="alternate icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   </head>
   <body>
     <div id="root"></div>

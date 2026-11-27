@@ -40,14 +40,6 @@ export function Header({ activeId, theme, onToggleTheme, onNavigate }: HeaderPro
             go('sobre');
           }}
         >
-          <span className="brand-badge" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
-              <rect x="2" y="2" width="60" height="60" rx="16" fill="currentColor" fillOpacity="0.08" stroke="currentColor" strokeWidth="2.5" />
-              <path d="M 23 20 L 23 37 C 23 41.5 20 44 16 44 C 13.5 44 11.5 43 10.5 41.5" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M 33 44 L 33 20 L 43 20 C 48 20 51 23 51 28 C 51 33 48 36 43 36 L 33 36" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="51" cy="43" r="3.5" fill="#10b981" />
-            </svg>
-          </span>
           <span>{PERSON.name}</span>
           <span className="brand-handle">{PERSON.handle}</span>
         </a>
