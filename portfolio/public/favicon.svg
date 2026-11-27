@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="#27272a" stroke-width="2"/>
+
+  <!-- Monogram JP -->
+  <!-- J path -->
+  <path d="M 23 20 L 23 37 C 23 41.5 20 44 16 44 C 13.5 44 11.5 43 10.5 41.5" stroke="#fafafa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- P path -->
+  <path d="M 33 44 L 33 20 L 43 20 C 48 20 51 23 51 28 C 51 33 48 36 43 36 L 33 36" stroke="#fafafa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Tech Accent Dot -->
+  <circle cx="51" cy="43" r="3.5" fill="url(#glowGrad)"/>
+</svg>
