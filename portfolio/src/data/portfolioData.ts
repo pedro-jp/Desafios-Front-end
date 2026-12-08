@@ -89,16 +89,18 @@ export const PERSON = {
   subheadline: 'construindo sistemas web, APIs em Java e apps para iOS.',
   bio: 'Trabalho do backend ao mobile — estruturando APIs em Java com Spring Boot e PostgreSQL, interfaces em TypeScript, React e Next.js, além de aplicativos nativos em SwiftUI.',
   email: 'joaopedroc035@gmail.com',
+  phone: '(11) 92685-7565',
+  phoneHref: 'tel:+5511926857565',
   githubUrl: 'https://github.com/pedro-jp',
   linkedinUrl: 'https://www.linkedin.com/in/pedro-jp/',
 };
 
 export const DECK_CARDS: DeckSlide[] = [
   {
-    id: 'forma-card',
+    id: 'brion-fit-card',
     tag: 'Em desenvolvimento',
-    title: 'Forma · Nutrição, treino e 3D',
-    text: 'App nativo iOS/watchOS + Android e backend Java 21 / Spring Boot com modelos biomecânicos 3D.',
+    title: 'Brion Fit · Nutrição & Biomecânica 3D',
+    text: 'Nutrição clínica assistida por IA (Foto do Prato & Tabela TACO), estúdio 3D em 360° e app para iPhone e Apple Watch.',
     image: '/projects/forma-supino-3d.jpg',
   },
   {
@@ -112,7 +114,7 @@ export const DECK_CARDS: DeckSlide[] = [
     id: 'agora-card',
     tag: 'Momento atual',
     title: 'CompaSSS Automação + UniFECAF',
-    text: 'Técnico de Sistemas Júnior desde abr. 2026 (após passagem pela CCN Automação) e graduando em ADS na UniFECAF.',
+    text: 'Técnico de Sistemas desde abr. 2026 (após passagem pela CCN Automação) e graduando em ADS na UniFECAF (2025–2027).',
     image: '/brands/compasss-photo.jpg',
   },
 ];
@@ -140,25 +142,26 @@ export const STACK_LIST = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'forma',
-    name: 'Forma',
+    id: 'brion-fit',
+    name: 'Brion Fit',
     category: 'mobile',
     statusKind: 'in_dev',
     statusLabel: 'Em desenvolvimento',
     period: '2026',
     featured: true,
     summary:
-      'Ecossistema multiplataforma de nutrição, hidratação e treinos em 3D para iOS, watchOS, Android e Spring Boot.',
+      'Nutrição clínica assistida por IA (Foto do Prato e Tabela TACO), biomecânica 3D interativa em 360° e evolução contínua para iPhone, Apple Watch e Widgets.',
     details:
-      'Único projeto atualmente em desenvolvimento ativo. Composto por apps nativos SwiftUI / watchOS / Widgets, versão Android em Kotlin, console administrativo em React/Vite, pipeline 3D em Python e API Spring Boot em Java 21 com PostgreSQL/Supabase, criptografia AES-256-GCM e conformidade LGPD.',
+      'Único projeto atualmente em desenvolvimento ativo, com site oficial no ar em brionfit.com. Reúne apps nativos em SwiftUI para iPhone, Apple Watch e Widgets com Foto do Prato por IA, Tabela TACO completa, TDEE adaptativo semanal, estúdio de biomecânica 3D em 360° (modelos masculino/feminino e músculos ativos), console web em React/Vite e API Spring Boot (Java 21) com PostgreSQL, JWT revogável e criptografia AES-256-GCM (LGPD).',
     highlights: [
-      'Apps nativos em Swift/SwiftUI (iOS + Apple Watch + Dynamic Island) e Kotlin (Android)',
-      'API Spring Boot (Java 21) com JWT HMAC-SHA256 revogável e criptografia AES-256-GCM em repouso',
-      'Engine 3D interativa de biomecânica para demonstração segura dos exercícios',
+      'Site oficial no ar em brionfit.com · apps nativos em SwiftUI para iPhone, Apple Watch e Widgets',
+      'Nutrição clínica assistida por IA (Foto do Prato, Tabela TACO completa e TDEE adaptativo semanal)',
+      'Estúdio de biomecânica 3D em 360° + API Spring Boot (Java 21) com PostgreSQL e AES-256-GCM',
     ],
-    stack: ['Swift', 'Kotlin', 'Java 21', 'Spring Boot', 'PostgreSQL', 'Python', 'React', 'Docker'],
+    stack: ['Swift', 'SwiftUI', 'watchOS', 'Java 21', 'Spring Boot', 'PostgreSQL', 'Python', 'React', 'Docker'],
     previewImage: '/projects/forma-inclinado-3d.jpg',
     secondaryImage: '/projects/forma-supino-3d.jpg',
+    liveUrl: 'https://www.brionfit.com',
   },
   {
     id: 'relatorios-tecnicos',
@@ -284,7 +287,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'compasss',
     type: 'experiencia',
     organization: 'CompaSSS Automação',
-    role: 'Técnico de Sistemas Júnior',
+    role: 'Técnico de Sistemas',
     period: 'abr. 2026 – atual',
     description:
       'Atuação em acompanhamento operacional, manutenção preventiva e diagnóstico estruturado de sistemas e infraestrutura, apoiando a continuidade das operações.',
@@ -308,10 +311,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'risepay',
     type: 'experiencia',
     organization: 'RisePay',
-    role: 'Desenvolvedor Front-end Web',
+    role: 'Desenvolvedor ASP.NET (C#)',
     period: 'mai. 2024 – set. 2024',
     description:
-      'Desenvolvimento em tempo integral de interfaces web em TypeScript/React e integração com APIs em ambiente remoto.',
+      'Desenvolvimento em tempo integral de aplicações web em ASP.NET com C#, atuando na implementação de funcionalidades e integração de APIs em ambiente remoto.',
     monogram: 'RP',
   },
   {
@@ -330,7 +333,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     type: 'formacao',
     organization: 'UniFECAF',
     role: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
-    period: 'fev. 2024 – em andamento',
+    period: '2025 – 2027 (em andamento)',
     description:
       'Graduação tecnológica em Taboão da Serra focada em engenharia de software, bancos de dados relacionais, arquitetura de sistemas e gestão de projetos.',
     logo: '/brands/unifecaf-logo.svg',

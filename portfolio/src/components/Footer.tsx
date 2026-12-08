@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Phone } from 'lucide-react';
 import { PERSON } from '../data/portfolioData';
 
 interface FooterProps {
@@ -28,6 +28,14 @@ export function Footer({ copied, onCopyEmail, onTop }: FooterProps) {
               {copied ? <Check size={15} /> : <Copy size={15} />}
               <span>{PERSON.email}</span>
             </button>
+
+            <a
+              href={PERSON.phoneHref}
+              className="btn-outline pressable"
+            >
+              <Phone size={15} />
+              <span>{PERSON.phone}</span>
+            </a>
 
             <a
               href={PERSON.linkedinUrl}

@@ -354,7 +354,7 @@ export function ProjectsGrid() {
                           rel="noreferrer"
                           className="btn-outline pressable"
                         >
-                          <span>Abrir versão de estudo</span>
+                          <span>{selected.statusKind === 'live_study' ? 'Abrir versão de estudo' : 'Visitar site'}</span>
                           <ExternalLink size={15} />
                         </a>
                       )}
